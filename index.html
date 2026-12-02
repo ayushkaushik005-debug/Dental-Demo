@@ -1,73 +1,260 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A clean, modern demo website for a dental clinic. Replace the sample details before publishing.">
-  <title>BrightSmile Dental Studio | Demo Website</title>
-  <style>
-    :root{--navy:#123047;--teal:#087f83;--mint:#e9f7f5;--ink:#203443;--muted:#607481;--white:#fff;--line:#dce9e9;--gold:#f4b942;--shadow:0 18px 50px rgba(18,48,71,.10)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fbfefe}a{color:inherit;text-decoration:none}.container{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;font-size:1.2rem;color:var(--navy);display:flex;align-items:center;gap:10px}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--teal);color:white;display:grid;place-items:center;font-size:1.3rem}.navlinks{display:flex;gap:22px;align-items:center;font-size:.94rem;color:var(--muted)}.navlinks a:hover{color:var(--teal)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;font-weight:700;background:var(--teal);color:white;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(.96)}.btn.secondary{background:white;color:var(--teal);border:1px solid var(--line)}
-    .hero{padding:76px 0 66px;background:radial-gradient(circle at 80% 15%,#d8f2ef 0,transparent 28%),linear-gradient(120deg,#f2fbfa,#fff 60%)}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px}.eyebrow{display:inline-block;background:#dff3f0;color:var(--teal);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:99px}.hero h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.08;letter-spacing:-.045em;color:var(--navy);margin:18px 0}.hero p{font-size:1.1rem;color:var(--muted);max-width:570px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-card{min-height:390px;border-radius:30px;background:linear-gradient(145deg,#c8eeea,#eaf8f6);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}.tooth{font-size:10rem;filter:drop-shadow(0 16px 12px rgba(18,48,71,.12))}.float-note{position:absolute;background:white;padding:13px 17px;border-radius:16px;box-shadow:var(--shadow);font-weight:700}.note-one{left:20px;top:26px}.note-two{right:18px;bottom:25px}.trust{padding:22px 0;border-bottom:1px solid var(--line)}.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}.trust strong{display:block;color:var(--navy);font-size:1.1rem}.trust span{font-size:.88rem;color:var(--muted)}
-    section{padding:76px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 38px}.section-head h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;color:var(--navy);margin:12px 0}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 28px rgba(18,48,71,.04)}.card-icon{width:48px;height:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:1.5rem}.card h3{color:var(--navy);margin:15px 0 7px}.card p{color:var(--muted);margin:0;font-size:.95rem}.about{background:#f1f9f8}.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}.doctor-art{min-height:340px;border-radius:26px;background:linear-gradient(145deg,#d5efec,#f8fcfb);display:grid;place-items:center;font-size:8rem}.about h2{font-size:2.5rem;line-height:1.15;color:var(--navy);margin:12px 0}.checks{padding:0;list-style:none}.checks li{margin:12px 0;color:var(--muted)}.checks li:before{content:'✓';color:var(--teal);font-weight:900;margin-right:10px}
-    .appointment{background:var(--navy);color:white}.appointment .section-head h2{color:white}.appointment .section-head p{color:#c6d7df}.form-wrap{max-width:760px;margin:auto;background:white;color:var(--ink);padding:30px;border-radius:24px;box-shadow:var(--shadow)}form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:.9rem}input,select,textarea{width:100%;font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfefe;color:var(--ink)}textarea{min-height:105px;resize:vertical}.form-wrap .btn{grid-column:1/-1}.smallprint{font-size:.82rem;color:var(--muted);margin:12px 0 0}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.contact-item{padding:22px;border:1px solid var(--line);border-radius:18px;background:white}.contact-item strong{display:block;color:var(--navy);margin-bottom:5px}.contact-item span{color:var(--muted);font-size:.94rem}footer{background:#0c2638;color:#d4e2e8;padding:30px 0}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.disclaimer{font-size:.8rem;color:#a9c0cb;margin-top:14px;max-width:760px}
-    @media(max-width:800px){.navlinks{display:none}.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding-top:52px}.hero-card{min-height:280px}.tooth{font-size:7rem}.cards{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.trust-grid{grid-template-columns:1fr;gap:12px}}
-    @media(max-width:520px){.cards{grid-template-columns:1fr}section{padding:58px 0}.form-wrap{padding:20px}form{grid-template-columns:1fr}.field.full,.form-wrap .btn{grid-column:auto}.hero h1{font-size:2.65rem}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightSmile Dental Studio</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;color:#243b49;background:#fbfdfc;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1140px,92%);margin:auto}
+header{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid #dce9e7}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:19px;font-weight:bold;color:#102f43}
+.logo{background:#078b89;color:white;padding:10px;border-radius:12px;margin-right:8px}
+.links{display:flex;gap:20px;color:#667b86;font-size:14px}
+.btn{display:inline-block;background:#078b89;color:white;padding:13px 20px;border-radius:30px;font-weight:bold;border:0;cursor:pointer}
+.btn.light{background:white;color:#078b89;border:1px solid #dce9e7}
+.hero{padding:70px 0;background:linear-gradient(115deg,#f0faf8,#fff,#e7f6f3)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-block;background:#dff2ee;color:#087d7b;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:bold}
+h1,h2,h3{color:#102f43;line-height:1.2}
+h1{font-size:clamp(40px,5vw,62px);margin:18px 0}
+h1 span{color:#078b89}
+.hero p{font-size:17px;color:#667b86}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-photo{height:400px;border-radius:25px;overflow:hidden;position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.photo-label{position:absolute;bottom:15px;left:15px;background:white;padding:12px;border-radius:12px;font-weight:bold}
+.trust{padding:22px 0;background:white;border-bottom:1px solid #dce9e7}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;text-align:center}
+.trust strong{display:block;color:#102f43}
+.trust span{font-size:13px;color:#667b86}
+section{padding:70px 0}
+.heading{text-align:center;max-width:680px;margin:0 auto 35px}
+.heading h2{font-size:36px;margin:12px 0}
+.heading p{color:#667b86}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{background:white;border:1px solid #dce9e7;border-radius:18px;overflow:hidden;transition:.2s}
+.service:hover{transform:translateY(-5px)}
+.service img{width:100%;height:180px;object-fit:cover}
+.service-body{padding:20px}
+.service h3{margin:0 0 8px}
+.service p{color:#667b86;font-size:14px;margin:0}
+.about{background:#eff8f6}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}
+.doctor-photo{height:370px;border-radius:25px;overflow:hidden}
+.doctor-photo img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:38px}
+.about p{color:#667b86}
+.checks{padding-left:20px;color:#243b49}
+.checks li{margin:10px 0}
+.cta{background:#102f43;color:white;padding:45px 0}
+.cta-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cta h2{color:white;margin:0 0 8px}
+.cta p{color:#c6d8df;margin:0}
+.cta .btn{background:white;color:#102f43}
+.formbox{max-width:760px;margin:auto;padding:28px;background:white;border:1px solid #dce9e7;border-radius:20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.full{grid-column:1/-1}
+label{font-weight:bold;font-size:14px}
+input,select,textarea{font:inherit;padding:13px;border:1px solid #dce9e7;border-radius:10px;width:100%}
+textarea{min-height:95px}
+form button{grid-column:1/-1}
+.note{font-size:12px;color:#667b86}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact-card{background:white;border:1px solid #dce9e7;border-radius:16px;padding:22px}
+.contact-card b{display:block;color:#102f43;margin-bottom:6px}
+.contact-card span{font-size:14px;color:#667b86}
+footer{background:#0b2638;color:#d3e1e7;padding:28px 0}
+.footrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){
+.links{display:none}
+.hero-grid,.about-grid{grid-template-columns:1fr}
+.services{grid-template-columns:repeat(2,1fr)}
+.cta-row{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:550px){
+.services,.trust-grid,.contact-grid{grid-template-columns:1fr}
+.hero-photo{height:270px}
+section{padding:55px 0}
+form{grid-template-columns:1fr}
+.full,form button{grid-column:auto}
+.formbox{padding:18px}
+}
+</style>
 </head>
 <body>
-  <header><div class="container nav">
-    <a class="brand" href="#home"><span class="brand-mark">✚</span> BrightSmile Dental Studio</a>
-    <nav class="navlinks" aria-label="Main navigation"><a href="#home">Home</a><a href="#services">Services</a><a href="#doctor">Doctor</a><a href="#appointment">Appointment</a><a href="#contact">Contact</a></nav>
-    <a class="btn" href="#appointment">Book a visit</a>
-  </div></header>
-  <main>
-    <section class="hero" id="home"><div class="container hero-grid">
-      <div><span class="eyebrow">A brighter, healthier smile</span><h1>Care that makes you <span style="color:var(--teal)">smile.</span></h1><p>Friendly dental care in a calm, comfortable setting. Explore our services and send an appointment request in just a few steps.</p><div class="hero-actions"><a class="btn" href="#appointment">Request an appointment</a><a class="btn secondary" href="#services">Explore services</a></div></div>
-      <div class="hero-card" aria-label="Decorative dental illustration"><span class="float-note note-one">🦷 Gentle dental care</span><div class="tooth">🦷</div><span class="float-note note-two">Your smile matters</span></div>
-    </div></section>
-    <div class="trust"><div class="container trust-grid"><div><strong>Patient-first approach</strong><span>Clear communication at every visit</span></div><div><strong>Modern care</strong><span>Treatment options explained simply</span></div><div><strong>Comfort-focused</strong><span>A welcoming clinic experience</span></div></div></div>
-    <section id="services"><div class="container"><div class="section-head"><span class="eyebrow">What we offer</span><h2>Dental care for every smile</h2><p>Replace these sample service descriptions with the clinic's actual services and confirmed treatment information.</p></div>
-      <div class="cards">
-        <article class="card"><div class="card-icon">✨</div><h3>Teeth Cleaning</h3><p>Routine cleaning and oral-hygiene guidance to help maintain healthy teeth and gums.</p></article>
-        <article class="card"><div class="card-icon">😁</div><h3>Smile Makeover</h3><p>Discuss cosmetic options that may help you feel more confident about your smile.</p></article>
-        <article class="card"><div class="card-icon">🦷</div><h3>Root Canal Care</h3><p>Assessment and treatment planning for teeth that may need endodontic care.</p></article>
-        <article class="card"><div class="card-icon">🪥</div><h3>Preventive Dentistry</h3><p>Regular check-ups and advice tailored to your oral-health needs.</p></article>
-        <article class="card"><div class="card-icon">🧒</div><h3>Children's Dentistry</h3><p>Supportive dental visits designed around children's comfort and needs.</p></article>
-        <article class="card"><div class="card-icon">🦷</div><h3>Braces Consultation</h3><p>Learn about orthodontic options after an individual dental assessment.</p></article>
-      </div>
-    </div></section>
-    <section class="about" id="doctor"><div class="container about-grid"><div class="doctor-art" aria-label="Doctor illustration">👩‍⚕️</div><div><span class="eyebrow">Meet your dentist</span><h2 Dr. [Doctor's Name]</h2><p style="color:var(--muted)">A caring dental professional focused on helping patients understand their oral-health choices. Add the doctor's verified qualifications, registration details, experience and a real approved photograph here.</p><ul class="checks"><li>Personalised consultation</li><li>Treatment options explained clearly</li><li>Patient comfort and follow-up care</li></ul><a class="btn" href="#appointment">Book a consultation</a></div></div></section>
-    <section class="appointment" id="appointment"><div class="container"><div class="section-head"><span class="eyebrow" style="background:#21485b;color:#bdebe5">Let's get started</span><h2>Request an appointment</h2><p>Fill in the details below. The button opens WhatsApp with your request ready to send.</p></div>
-      <div class="form-wrap"><form id="bookingForm">
-        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Enter your name" required></div>
-        <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required></div>
-        <div class="field"><label for="service">Service</label><select id="service" name="service"><option>General check-up</option><option>Teeth cleaning</option><option>Root canal consultation</option><option>Braces consultation</option><option>Other</option></select></div>
-        <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date"></div>
-        <div class="field full"><label for="message">Message (optional)</label><textarea id="message" name="message" placeholder="Tell us briefly how we can help"></textarea></div>
-        <button class="btn" type="submit">Continue on WhatsApp ↗</button>
-      </form><p class="smallprint">Demo only: this form does not store or submit medical information. Replace the WhatsApp number below with the clinic's authorised number before publishing.</p></div>
-    </div></section>
-    <section id="contact"><div class="container"><div class="section-head"><span class="eyebrow">Get in touch</span><h2>We'd be happy to hear from you</h2><p>Update the sample contact details with the clinic's verified information.</p></div>
-      <div class="contact-grid"><div class="contact-item"><strong>📍 Clinic address</strong><span>[Full clinic address], Delhi, India</span></div><div class="contact-item"><strong>📞 Phone</strong><span>[Clinic phone number]</span></div><div class="contact-item"><strong>🕒 Opening hours</strong><span>[Add confirmed clinic timings]</span></div></div>
-    </div></section>
-  </main>
-  <footer><div class="container"><div class="footer-row"><strong>BrightSmile Dental Studio</strong><span>© <span id="year"></span> Demo website</span></div><p class="disclaimer">This is a sample website for demonstration. The clinic name, doctor profile, qualifications, services, address, hours and contact details must be verified and replaced before the site is used commercially. Do not add patient testimonials or treatment claims unless they are genuine and authorised.</p></div></footer>
-  <script>
-    // IMPORTANT: Replace this with the clinic's WhatsApp number, including country code, digits only.
-    const CLINIC_WHATSAPP_NUMBER = "91XXXXXXXXXX";
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('bookingForm').addEventListener('submit', function(event){
-      event.preventDefault();
-      if (CLINIC_WHATSAPP_NUMBER.includes('X')) {
-        alert('Demo setup: replace CLINIC_WHATSAPP_NUMBER in the code with the clinic WhatsApp number before testing.');
-        return;
-      }
-      const data = new FormData(event.currentTarget);
-      const message = `Appointment request\\nName: ${data.get('name')}\\nPhone: ${data.get('phone')}\\nService: ${data.get('service')}\\nPreferred date: ${data.get('date') || 'Not specified'}\\nMessage: ${data.get('message') || 'None'}`;
-      window.open(`https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-    });
-  </script>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#home"><span class="logo">✚</span>BrightSmile Dental Studio</a>
+<nav class="links">
+<a href="#home">Home</a><a href="#services">Services</a><a href="#doctor">About</a><a href="#appointment">Appointment</a><a href="#contact">Contact</a>
+</nav>
+<a class="btn" href="#appointment">Book a Visit</a>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="wrap hero-grid">
+<div>
+<span class="tag">YOUR SMILE, OUR PRIORITY</span>
+<h1>Healthy teeth.<br><span>Confident smiles.</span></h1>
+<p>Friendly dental care in a calm and comfortable setting. Explore our services and send an appointment request in a few simple steps.</p>
+<div class="actions">
+<a class="btn" href="#appointment">Book an Appointment</a>
+<a class="btn light" href="#services">Explore Services</a>
+</div>
+</div>
+<div class="hero-photo">
+<img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=85" alt="Modern dental clinic">
+<div class="photo-label">🦷 Gentle and caring dental support</div>
+</div>
+</div>
+</section>
+
+<div class="trust">
+<div class="wrap trust-grid">
+<div><strong>Patient-first care</strong><span>Clear communication at every visit</span></div>
+<div><strong>Modern approach</strong><span>Treatment options explained simply</span></div>
+<div><strong>Comfort focused</strong><span>A welcoming clinic experience</span></div>
+</div>
+</div>
+
+<section id="services">
+<div class="wrap">
+<div class="heading">
+<span class="tag">OUR SERVICES</span>
+<h2>Complete care for your smile</h2>
+<p>Explore the dental services offered by the clinic.</p>
+</div>
+<div class="services">
+<article class="service">
+<img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80" alt="Dental checkup">
+<div class="service-body"><h3>Dental Check-up</h3><p>Routine examination and guidance for maintaining oral health.</p></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Teeth cleaning">
+<div class="service-body"><h3>Teeth Cleaning</h3><p>Professional cleaning options and oral-hygiene guidance.</p></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1606811971378-d2e8d5e7e3a0?auto=format&fit=crop&w=900&q=80" alt="Dental treatment">
+<div class="service-body"><h3>Root Canal Care</h3><p>Assessment and treatment planning for teeth needing care.</p></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=80" alt="Dental braces">
+<div class="service-body"><h3>Braces Consultation</h3><p>Discuss orthodontic options after an individual assessment.</p></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt="Dentist with patient">
+<div class="service-body"><h3>Children's Dentistry</h3><p>Supportive dental visits planned around children's needs.</p></div>
+</article>
+<article class="service">
+<img src="https://images.unsplash.com/photo-1606811971598-5d3f3b5f1f5a?auto=format&fit=crop&w=900&q=80" alt="Smile care">
+<div class="service-body"><h3>Smile Care</h3><p>Learn about suitable cosmetic options for your smile.</p></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="about" id="doctor">
+<div class="wrap about-grid">
+<div class="doctor-photo">
+<img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=85" alt="Dental professional">
+</div>
+<div>
+<span class="tag">ABOUT THE CLINIC</span>
+<h2>Care that puts you first</h2>
+<p>Our goal is to make every visit comfortable and easy to understand. Add the dentist's verified name, qualifications and approved photograph before publishing this website for a real clinic.</p>
+<ul class="checks">
+<li>Friendly consultation</li>
+<li>Clear explanation of treatment options</li>
+<li>Comfort-focused patient care</li>
+</ul>
+<a class="btn" href="#appointment">Meet the Dentist</a>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap cta-row">
+<div><h2>Ready to care for your smile?</h2><p>Send an appointment request and the clinic can contact you.</p></div>
+<a class="btn" href="#appointment">Request an Appointment →</a>
+</div>
+</section>
+
+<section id="appointment">
+<div class="wrap">
+<div class="heading">
+<span class="tag">GET STARTED</span>
+<h2>Request an Appointment</h2>
+<p>Fill out the form to prepare a WhatsApp appointment message.</p>
+</div>
+<div class="formbox">
+<form id="bookingForm">
+<div class="field"><label for="name">Your Name</label><input id="name" name="name" placeholder="Enter your name" required></div>
+<div class="field"><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" placeholder="Enter phone number" required></div>
+<div class="field"><label for="service">Select Service</label>
+<select id="service" name="service">
+<option>General Check-up</option><option>Teeth Cleaning</option><option>Root Canal Consultation</option><option>Braces Consultation</option><option>Other</option>
+</select></div>
+<div class="field"><label for="date">Preferred Date</label><input id="date" name="date" type="date"></div>
+<div class="field full"><label for="message">Message (Optional)</label><textarea id="message" name="message" placeholder="How can we help you?"></textarea></div>
+<button class="btn" type="submit">Continue on WhatsApp ↗</button>
+</form>
+<p class="note">Demo website: replace the WhatsApp number in the code with the clinic's authorised number. This form does not store appointment details.</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<div class="heading">
+<span class="tag">CONTACT US</span>
+<h2>We would love to hear from you</h2>
+<p>Replace these sample details with the clinic's real contact information.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card"><b>📍 Clinic Address</b><span>[Full clinic address], India</span></div>
+<div class="contact-card"><b>☎ Phone</b><span>[Clinic phone number]</span></div>
+<div class="contact-card"><b>◷ Opening Hours</b><span>[Add confirmed clinic timings]</span></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="footrow"><strong>BrightSmile Dental Studio</strong><span>© <span id="year"></span> All rights reserved.</span></div>
+<p>Demo website. Replace sample clinic and contact details with verified information before using commercially.</p>
+</div>
+</footer>
+
+<script>
+const CLINIC_WHATSAPP_NUMBER = "91XXXXXXXXXX";
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+event.preventDefault();
+if (CLINIC_WHATSAPP_NUMBER.includes("X")) {
+alert("Please add the clinic's WhatsApp number in the website code first.");
+return;
+}
+const data = new FormData(event.currentTarget);
+const message =
+"Appointment request\n" +
+"Name: " + data.get("name") + "\n" +
+"Phone: " + data.get("phone") + "\n" +
+"Service: " + data.get("service") + "\n" +
+"Preferred date: " + (data.get("date") || "Not specified") + "\n" +
+"Message: " + (data.get("message") || "None");
+window.open("https://wa.me/" + CLINIC_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
+});
+</script>
 </body>
 </html>
