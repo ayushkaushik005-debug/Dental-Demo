@@ -89,17 +89,23 @@ form{grid-template-columns:1fr}
 </style>
 </head>
 <body>
+
 <header>
 <div class="wrap nav">
 <a class="brand" href="#home"><span class="logo">✚</span>BrightSmile Dental Studio</a>
 <nav class="links">
-<a href="#home">Home</a><a href="#services">Services</a><a href="#doctor">About</a><a href="#appointment">Appointment</a><a href="#contact">Contact</a>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#doctor">About</a>
+<a href="#appointment">Appointment</a>
+<a href="#contact">Contact</a>
 </nav>
 <a class="btn" href="#appointment">Book a Visit</a>
 </div>
 </header>
 
 <main>
+
 <section class="hero" id="home">
 <div class="wrap hero-grid">
 <div>
@@ -133,31 +139,41 @@ form{grid-template-columns:1fr}
 <h2>Complete care for your smile</h2>
 <p>Explore the dental services offered by the clinic.</p>
 </div>
+
 <div class="services">
+
 <article class="service">
 <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80" alt="Dental checkup">
 <div class="service-body"><h3>Dental Check-up</h3><p>Routine examination and guidance for maintaining oral health.</p></div>
 </article>
+
 <article class="service">
 <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Teeth cleaning">
 <div class="service-body"><h3>Teeth Cleaning</h3><p>Professional cleaning options and oral-hygiene guidance.</p></div>
 </article>
+
+<!-- UPDATED ROOT CANAL IMAGE -->
 <article class="service">
-<img src="https://images.unsplash.com/photo-1606811971378-d2e8d5e7e3a0?auto=format&fit=crop&w=900&q=80" alt="Dental treatment">
+<img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80" alt="Root Canal Care">
 <div class="service-body"><h3>Root Canal Care</h3><p>Assessment and treatment planning for teeth needing care.</p></div>
 </article>
+
 <article class="service">
 <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=80" alt="Dental braces">
 <div class="service-body"><h3>Braces Consultation</h3><p>Discuss orthodontic options after an individual assessment.</p></div>
 </article>
+
 <article class="service">
 <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt="Dentist with patient">
 <div class="service-body"><h3>Children's Dentistry</h3><p>Supportive dental visits planned around children's needs.</p></div>
 </article>
+
+<!-- UPDATED SMILE CARE IMAGE -->
 <article class="service">
-<img src="https://images.unsplash.com/photo-1606811971598-5d3f3b5f1f5a?auto=format&fit=crop&w=900&q=80" alt="Smile care">
+<img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80" alt="Smile Care">
 <div class="service-body"><h3>Smile Care</h3><p>Learn about suitable cosmetic options for your smile.</p></div>
 </article>
+
 </div>
 </div>
 </section>
@@ -201,7 +217,11 @@ form{grid-template-columns:1fr}
 <div class="field"><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" placeholder="Enter phone number" required></div>
 <div class="field"><label for="service">Select Service</label>
 <select id="service" name="service">
-<option>General Check-up</option><option>Teeth Cleaning</option><option>Root Canal Consultation</option><option>Braces Consultation</option><option>Other</option>
+<option>General Check-up</option>
+<option>Teeth Cleaning</option>
+<option>Root Canal Consultation</option>
+<option>Braces Consultation</option>
+<option>Other</option>
 </select></div>
 <div class="field"><label for="date">Preferred Date</label><input id="date" name="date" type="date"></div>
 <div class="field full"><label for="message">Message (Optional)</label><textarea id="message" name="message" placeholder="How can we help you?"></textarea></div>
@@ -226,6 +246,7 @@ form{grid-template-columns:1fr}
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>
@@ -237,15 +258,19 @@ form{grid-template-columns:1fr}
 
 <script>
 const CLINIC_WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 document.getElementById("bookingForm").addEventListener("submit", function(event) {
 event.preventDefault();
+
 if (CLINIC_WHATSAPP_NUMBER.includes("X")) {
 alert("Please add the clinic's WhatsApp number in the website code first.");
 return;
 }
+
 const data = new FormData(event.currentTarget);
+
 const message =
 "Appointment request\n" +
 "Name: " + data.get("name") + "\n" +
@@ -253,8 +278,11 @@ const message =
 "Service: " + data.get("service") + "\n" +
 "Preferred date: " + (data.get("date") || "Not specified") + "\n" +
 "Message: " + (data.get("message") || "None");
+
 window.open("https://wa.me/" + CLINIC_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
 });
 </script>
+
 </body>
 </html>
+
